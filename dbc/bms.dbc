@@ -1,0 +1,40 @@
+VERSION "1.0"
+
+
+NS_ :
+	BA_
+	BA_DEF_
+	BA_DEF_DEF_
+	CM_
+
+BS_:
+
+BU_: BMS Tester
+
+
+BO_ 256 BMS_Status: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.1,0) [0|1000] "V" Tester
+ SG_ PackCurrent : 16|16@1- (0.1,0) [-1000|1000] "A" Tester
+ SG_ StateOfCharge : 32|8@1+ (0.5,0) [0|100] "%" Tester
+ SG_ MaxCellTemp : 40|8@1+ (1,-40) [-40|125] "degC" Tester
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" Tester
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Tester
+
+BO_ 257 BMS_Cells: 8 BMS
+ SG_ MinCellVoltage : 0|16@1+ (0.001,0) [0|5] "V" Tester
+ SG_ MaxCellVoltage : 16|16@1+ (0.001,0) [0|5] "V" Tester
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" Tester
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Tester
+
+
+CM_ BO_ 256 "Battery pack status from a simulated battery management ECU.";
+CM_ BO_ 257 "Lowest and highest cell voltage in the pack.";
+CM_ SG_ 256 AliveCounter "Increments by 1 (mod 16) on every transmission.";
+CM_ SG_ 256 Checksum "CRC-8 SAE J1850 over the frame ID and bytes 0-6.";
+CM_ SG_ 257 AliveCounter "Increments by 1 (mod 16) on every transmission.";
+CM_ SG_ 257 Checksum "CRC-8 SAE J1850 over the frame ID and bytes 0-6.";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 100;
+BA_ "GenMsgCycleTime" BO_ 257 200;
